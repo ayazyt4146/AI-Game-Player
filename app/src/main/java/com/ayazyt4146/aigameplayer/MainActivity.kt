@@ -24,7 +24,7 @@ class MainActivity : Activity() {
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private fun label(value: String) = TextView(this).apply { text=value; textSize=15f; setTextColor(Color.rgb(45,42,58)); setPadding(0,dp(12),0,dp(5)) }
     private fun edit(h: String, value: String = "") = EditText(this).apply {
-        hint=h; setText(value); textSize=15f; singleLine=true; setPadding(dp(12),dp(10),dp(12),dp(10))
+        hint=h; setText(value); textSize=15f; isSingleLine=true; setPadding(dp(12),dp(10),dp(12),dp(10))
         background=android.graphics.drawable.GradientDrawable().apply { setColor(Color.WHITE); cornerRadius=dp(12).toFloat(); setStroke(dp(1),Color.rgb(220,216,235)) }
     }
     private fun button(t: String, action: () -> Unit) = Button(this).apply { text=t; setOnClickListener { action() } }
