@@ -47,7 +47,7 @@ class MainActivity : Activity() {
         root.addView(button("Kayan AI balonunu başlat") { startBubble() })
         root.addView(button("Kayan balonu durdur") { stopService(Intent(this, FloatingService::class.java)); say("Balon durduruldu.") })
         root.addView(label("AI ile sohbet"))
-        output=TextView(this).apply { text="Sunucuyu bağladıktan sonra oyun hakkında soru sorabilirsin."; textSize=15f; setTextColor(Color.rgb(45,42,58)); setPadding(dp(12),dp(12),dp(12),dp(12)); background=android.graphics.drawable.GradientDrawable().apply { setColor(Color.WHITE); cornerRadius=dp(12).toFloat() } }; root.addView(output)
+        output=TextView(this).apply { text="Groq bağlantısını kurduktan sonra oyun hakkında soru sorabilirsin."; textSize=15f; setTextColor(Color.rgb(45,42,58)); setPadding(dp(12),dp(12),dp(12),dp(12)); background=android.graphics.drawable.GradientDrawable().apply { setColor(Color.WHITE); cornerRadius=dp(12).toFloat() } }; root.addView(output)
         chatInput=edit("Örn. Bu oyunda ilk görevim ne?"); chatInput.isSingleLine=false; chatInput.minLines=2; root.addView(chatInput)
         root.addView(button("AI'ya gönder") { sendChat() })
         root.addView(TextView(this).apply { text="Groq API Key doğrudan bu cihazdan Groq'a gönderilir; ayrı AI sunucusu gerekmez. Anahtarı paylaşma: uygulama verilerini inceleyebilen biri anahtara erişebilir. Oyun bağlantısı yalnızca bağlamdır; videolar otomatik izlenmez, ekran henüz analiz edilmez ve her oyun otomatik kontrol edilemez."; textSize=12f; setTextColor(Color.GRAY); setPadding(0,dp(16),0,0) })
@@ -72,7 +72,7 @@ class MainActivity : Activity() {
         chatInput.setText(""); output.text="AI düşünüyor…"
         val game=gameInput.text.toString().trim()
         val system="Sen AI Game Player adlı Türkçe oyun yardımcısısın. Uygulanabilir ve dürüst taktikler ver. Bilmediğin ayrıntıları uydurma; emin değilsen bunu söyle. Oyun bağlantısı yalnızca bağlamdır; bağlantıyı açtığını, videoyu izlediğini veya ekranı gördüğünü iddia etme. Hile veya anti-cheat atlatma önerme. Türkçe yanıt ver."
-        val userText="Oyun bağlantısı/bağlamı: ${game.ifBlank { "Kullanıcı oyun bağlantısı eklemedi." }}\\n\\nKullanıcının mesajı: $q"
+        val userText="Oyun bağlantısı/bağlamı: ${game.ifBlank { "Kullanıcı oyun bağlantısı eklemedi." }}\n\nKullanıcının mesajı: $q"
         val messages=org.json.JSONArray().put(JSONObject().put("role","system").put("content",system)).put(JSONObject().put("role","user").put("content",userText))
         val body=JSONObject().put("model","llama-3.3-70b-versatile").put("messages",messages).put("temperature",0.6).put("max_tokens",900).toString()
         thread {
