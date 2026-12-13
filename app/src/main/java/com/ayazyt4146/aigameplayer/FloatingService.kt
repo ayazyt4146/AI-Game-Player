@@ -2,7 +2,6 @@ package com.ayazyt4146.aigameplayer
 
 import android.app.*
 import android.content.Intent
-import android.content.pm.ServiceInfo
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
@@ -29,7 +28,7 @@ class FloatingService : Service() {
         val stop = PendingIntent.getService(this, 1, Intent(this, FloatingService::class.java).setAction("STOP"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val nb = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, channel) else Notification.Builder(this)
         val notification = nb.setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle("AI Game Player").setContentText("Kayan oyun arkadaşı açık").addAction(0, "Durdur", stop).build()
-        if (Build.VERSION.SDK_INT >= 34) startForeground(10, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE) else startForeground(10, notification)
+        if (Build.VERSION.SDK_INT >= 34) startForeground(10, notification, 1024) else startForeground(10, notification)
         showBubble()
     }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
