@@ -1,30 +1,24 @@
 # AI Game Player
 
-Türkçe Android oyun yardımcısı ve Groq API anahtarını sunucuda tutan örnek backend.
+Türkçe Android oyun yardımcısı. Groq API Key'i doğrudan uygulamaya girerek kullanabilirsin; bu kullanım için ayrı bir AI sunucusu kurman gerekmez.
 
-## Android uygulaması
-- Backend adresi ve Google Play oyun bağlantısı ayarları
-- /health sunucu bağlantı testi
-- /chat üzerinden gerçek Groq sohbeti
-- Sürüklenebilir kayan AI balonu, bildirimden durdurma
-- API anahtarı APK içine gömülmez
+## Groq API Key ile başlama
+1. Groq Console üzerinden bir API Key oluştur.
+2. Uygulamada **Groq API Key** alanına anahtarını gir.
+3. **Groq API Key kaydet** düğmesine bas.
+4. **Groq bağlantısını test et** ile bağlantıyı doğrula.
+5. Oyun bağlantını ekleyip AI ile sohbet et.
 
-## Groq backend kurulumu
-Python 3.10+ gerekir. backend_example klasöründe:
-```bash
-pip install -r requirements.txt
-# Linux/macOS
-export GROQ_API_KEY="GROQ_API_ANAHTARIN"
-# Windows PowerShell: $env:GROQ_API_KEY="GROQ_API_ANAHTARIN"
-uvicorn server:app --host 0.0.0.0 --port 8000
-```
-Üretimde HTTPS arkasında barındır ve Android uygulamasına HTTPS adresini gir. Modeli GROQ_MODEL ortam değişkeniyle değiştirebilirsin.
+Uygulama Groq'un OpenAI uyumlu Chat Completions API'sine `https://api.groq.com/openai/v1/chat/completions` üzerinden bağlanır. Varsayılan model: `llama-3.3-70b-versatile`.
 
-## Sınırlar
-Play Store linki AI'ya bağlam olarak iletilir; bu örnek sayfa içeriğini kazımaz. YouTube videoları kendiliğinden izlenmez. Bu sürüm ekran yakalama, canlı görüntü analizi veya otomatik dokunma içermez; her oyunu otomatik oynayamaz. Bunlar ayrı izinler, entegrasyonlar ve oyun bazlı destek gerektirir. Anti-cheat atlatılmaz.
+## Güvenlik notu
+Bu doğrudan istemci bağlantısıdır. API anahtarı uygulamanın yerel ayarlarında saklanır ve cihazdan çıkarılabilir; APK'yı başkalarıyla paylaşacağın bir dağıtımda kişisel anahtarını kullanma. Anahtarını kimseyle paylaşma; sızarsa Groq Console'dan iptal edip yenisini oluştur. Daha güvenli, çok kullanıcılı dağıtım için anahtarı sunucu tarafında tutan bir proxy gerekir.
+
+## Uygulamanın mevcut sınırları
+- Google Play bağlantısı modele yalnızca metin bağlamı olarak iletilir; sayfa içeriği otomatik indirilmez.
+- YouTube videoları otomatik izlenmez.
+- Ekran yakalama, canlı görüntü analizi ve otomatik oyun kontrolü henüz bu sürümde yoktur.
+- Her oyunu otomatik oynayabileceği garanti edilmez; oyun bazlı destek gerekir.
 
 ## APK
-GitHub Actions > Android APK > başarılı çalışmanın Artifacts bölümünden AI-Game-Player-debug-APK.
-
-## Güvenlik
-Groq anahtarını yalnızca sunucuda GROQ_API_KEY ortam değişkeninde tut. Sızdıysa Groq panelinden iptal edip yenisini oluştur.
+GitHub Actions > Android APK > başarılı çalışmanın Artifacts bölümünden `AI-Game-Player-debug-APK`.
